@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a35" />
+  <meta name="description" content="Atlas — визуальный конструктор сценариев Telegram и VK." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Atlas" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/atlas-mark.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <title>atlas. — Платформа сценариев Telegram и VK ботов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-[#F7F9FC] text-[#1E293B] antialiased selection:bg-[#EEF4FF] selection:text-[#2F6FED]">
+  <!-- Mobile Drawer Backdrop -->
+  <div
+    id="mobile-backdrop"
+    class="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-[1px] hidden lg:hidden"
+    aria-hidden="true"
+  ></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Sidebar (240px) -->
+    <aside
+      id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-40 w-[240px] shrink-0 bg-white border-r border-[#E5E9F0] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
+    >
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <!-- Brand Logo Header (SVG Mark + atlas. wordmark preserved intact) -->
+        <div class="px-1 pt-0.5 flex items-center justify-between">
+          <button
+            type="button"
+            id="brand-home-btn"
+            class="inline-flex items-center gap-2.5 focus:outline-none group text-left"
+          >
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0 transition-transform duration-300 group-hover:scale-105"
+              aria-label="Логотип atlas"
+            >
+              <defs>
+                <linearGradient id="atlasArcTop" x1="22" y1="80" x2="72" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8BC6FF" />
+                  <stop offset="65%" stop-color="#60B8FF" />
+                  <stop offset="100%" stop-color="#B9DFFF" />
+                </linearGradient>
+                <linearGradient id="atlasArcBottom" x1="98" y1="45" x2="45" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6C8CFF" />
+                  <stop offset="100%" stop-color="#7B88FF" />
+                </linearGradient>
+                <linearGradient id="atlasStarOuter" x1="30" y1="30" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#53C0FF" />
+                  <stop offset="50%" stop-color="#4B96FF" />
+                  <stop offset="100%" stop-color="#5D82FF" />
+                </linearGradient>
+                <linearGradient id="atlasStarInner" x1="40" y1="40" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E7F7FF" />
+                  <stop offset="100%" stop-color="#C8ECFF" />
+                </linearGradient>
+                <filter id="atlasGlow" x="15" y="15" width="90" height="90" filterUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Small 4-point sparkle top-left -->
+              <path
+                d="M22 25C22.4 28.2 23.8 29.6 27 30C23.8 30.4 22.4 31.8 22 35C21.6 31.8 20.2 30.4 17 30C20.2 29.6 21.6 28.2 22 25Z"
+                fill="#7CE0FF"
+              />
+
+              <!-- Upper-left orbital arc -->
+              <path
+                d="M29 77C21.5 65.5 20.5 50.5 27.5 38.5C35.2 25.3 51.2 19.6 66 23.5"
+                stroke="url(#atlasArcTop)"
+                stroke-width="4.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M24.5 47C29.5 33.2 41.8 24.5 55 23.2"
+                stroke="#76C6FF"
+                stroke-width="5.2"
+                stroke-linecap="round"
+              />
+
+              <!-- Lower-right orbital arc -->
+              <path
+                d="M95 46C99.5 60.5 95.5 76.5 84 86.5C72.8 96.2 57.2 98.5 44 92"
+                stroke="url(#atlasArcBottom)"
+                stroke-width="4.8"
+                stroke-linecap="round"
+              />
+
+              <!-- Central 4-point compass star -->
+              <g filter="url(#atlasGlow)">
+                <path
+                  d="M60 27L66.2 53.8L93 60L66.2 66.2L60 93L53.8 66.2L27 60L53.8 53.8L60 27Z"
+                  fill="url(#atlasStarOuter)"
+                />
+                <path
+                  d="M60 39L63.8 56.2L81 60L63.8 63.8L60 81L56.2 63.8L39 60L56.2 56.2L60 39Z"
+                  fill="url(#atlasStarInner)"
+                />
+                <path d="M60 27V93M27 60H93" stroke="#99D8FF" stroke-width="0.9" stroke-opacity="0.7" />
+              </g>
+
+              <!-- Orbital nodes -->
+              <circle cx="73" cy="25" r="4.2" fill="#0F172A" stroke="#7DE2FF" stroke-width="2.4" />
+              <circle cx="95" cy="44" r="5.2" fill="#0F172A" stroke="#6AC8FF" stroke-width="2.8" />
+              <circle cx="29.5" cy="78" r="4.6" fill="#0F172A" stroke="#7A84FF" stroke-width="2.5" />
+            </svg>
+            <span class="text-[20px] font-bold tracking-[-0.035em] text-[#0F172A] leading-none">atlas.</span>
+          </button>
+
+          <button
+            id="close-sidebar-btn"
+            type="button"
+            class="lg:hidden p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A]"
+            aria-label="Закрыть меню"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Workspace Switcher -->
+        <div class="relative">
+          <button
+            id="workspace-switcher-btn"
+            type="button"
+            class="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] text-left transition-colors"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-[#2F6FED] text-white font-semibold text-xs flex items-center justify-center shrink-0">
+                A
+              </span>
+              <div class="min-w-0">
+                <div id="workspace-name" class="text-[12.5px] font-semibold text-[#0F172A] truncate leading-tight">
+                  Личное пространство
+                </div>
+                <div class="text-[10.5px] text-[#64748B] truncate leading-tight mt-0.5">
+                  Рабочая область
+                </div>
+              </div>
+            </div>
+            <svg class="w-3.5 h-3.5 text-[#94A3B8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="workspace-dropdown"
+            class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-white rounded-xl border border-[#E5E9F0] shadow-float p-1.5 text-xs"
+          >
+            <button
+              type="button"
+              data-workspace="Личное пространство"
+              class="workspace-option w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#EEF4FF] text-[#2F6FED] font-medium"
+            >
+              <span class="flex items-center gap-2 truncate">
+                <span class="w-4 h-4 rounded bg-[#2F6FED] text-white text-[10px] font-semibold flex items-center justify-center">A</span>
+                Личное пространство
+              </span>
+              <span>✓</span>
+            </button>
+            <button
+              type="button"
+              data-workspace="СТО «АвтоПрофи»"
+              class="workspace-option w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[#0F172A] hover:bg-[#F8FAFC] font-medium mt-0.5"
+            >
+              <span class="flex items-center gap-2 truncate">
+                <span class="w-4 h-4 rounded bg-indigo-600 text-white text-[10px] font-semibold flex items-center justify-center">С</span>
+                СТО «АвтоПрофи»
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: РАБОЧЕЕ ПРОСТРАНСТВО -->
+        <div class="space-y-1 pt-0.5">
+          <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#94A3B8]">
+            РАБОЧЕЕ ПРОСТРАНСТВО
+          </div>
+
+          <button
+            type="button"
+            data-nav="projects"
+            class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 015.5 5h3.172a2 2 0 011.414.586l.828.828A2 2 0 0012.328 7H18.5A2.5 2.5 0 0121 9.5v7a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5v-9z" />
+              </svg>
+              <span class="truncate">Мои проекты</span>
+            </span>
+            <span id="sidebar-projects-count" class="px-1.5 py-0.5 text-[10.5px] font-semibold rounded-full bg-[#EEF4FF] text-[#2F6FED] tabular-nums">
+              4
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="templates"
+            class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+              <span class="truncate">Шаблоны ботов</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="editor"
+            class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+              <span class="truncate">Редактор сценариев</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="export"
+            class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span class="truncate">Экспорт кода</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Section: ИНСТРУМЕНТЫ -->
+        <div class="space-y-1 pt-1">
+          <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#94A3B8]">
+            ИНСТРУМЕНТЫ
+          </div>
+
+          <button
+            type="button"
+            data-nav="runs"
+            class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+              <span class="truncate">Выполнения</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="docs"
+            class="nav-item w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] font-medium text-[#64748B] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors"
+          >
+            <span class="flex items-center gap-2.5 truncate">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span class="truncate">Документация</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Help Card & Account -->
+      <div class="p-4 space-y-3 border-t border-[#F1F5F9]">
+        <div class="rounded-xl bg-[#F4F7FC] border border-[#E5E9F0] p-3.5">
+          <div class="text-[12px] font-semibold text-[#0F172A]">Нужна помощь?</div>
+          <p class="text-[11px] text-[#64748B] mt-1 leading-relaxed">
+            Посмотрите руководство по созданию первого сценария.
+          </p>
+          <button
+            type="button"
+            id="open-guide-btn"
+            class="mt-2 inline-flex items-center gap-1 text-[11.5px] font-medium text-[#2F6FED] hover:text-[#235BD4] transition-colors"
+          >
+            <span>Открыть руководство</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="profile-btn"
+          class="w-full flex items-center justify-between gap-2 p-1.5 rounded-xl hover:bg-[#F8FAFC] text-left transition-colors"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-full bg-slate-200/80 text-[#0F172A] font-semibold text-[11px] flex items-center justify-center shrink-0">
+              АС
+            </span>
+            <div class="min-w-0">
+              <div class="text-[12px] font-semibold text-[#0F172A] truncate leading-tight">
+                Андрей Селюнин
+              </div>
+              <div class="text-[10.5px] text-[#64748B] truncate leading-tight mt-0.5">
+                Личный аккаунт
+              </div>
+            </div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-[#94A3B8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header Bar -->
+      <header class="h-[56px] shrink-0 bg-white border-b border-[#E5E9F0] px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button
+            id="open-sidebar-btn"
+            type="button"
+            class="lg:hidden p-1.5 -ml-1 rounded-lg text-[#64748B] hover:bg-slate-100"
+            aria-label="Открыть меню"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <nav aria-label="Хлебные крошки" class="flex items-center gap-2 text-[13px] truncate">
+            <button
+              type="button"
+              id="breadcrumb-root"
+              class="text-[#64748B] hover:text-[#0F172A] transition-colors truncate"
+            >
+              Личное
+            </button>
+            <span class="text-[#94A3B8]">/</span>
+            <span id="breadcrumb-current" class="font-semibold text-[#0F172A] truncate">
+              Мои проекты
+            </span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="open-cmd-btn"
+            type="button"
+            class="hidden sm:flex items-center justify-between w-52 md:w-64 h-8.5 px-3 rounded-full bg-[#F7F9FC] hover:bg-white border border-[#E5E9F0] text-[12px] text-[#94A3B8] transition-all"
+          >
+            <span class="inline-flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z" />
+              </svg>
+              <span>Быстрый поиск</span>
+            </span>
+            <kbd class="px-1.5 py-0.5 text-[10px] font-medium text-[#94A3B8] bg-white border border-[#E5E9F0] rounded">
+              ⌘ K
+            </kbd>
+          </button>
+
+          <button id="pwa-install-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#EEF4FF] text-[#2F6FED] hover:bg-[#DCE8FF] text-[12px] font-semibold transition-colors" aria-label="Установить Atlas">
+            <span aria-hidden="true">⬇</span><span>Установить</span>
+          </button>
+          <button
+            id="top-help-btn"
+            type="button"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A] transition-colors"
+            title="Справка"
+            aria-label="Справка"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+            </svg>
+          </button>
+
+          <div class="relative">
+            <button
+              id="notifications-btn"
+              type="button"
+              class="relative w-8 h-8 rounded-full flex items-center justify-center text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A] transition-colors"
+              title="Уведомления"
+              aria-label="Уведомления"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+              </svg>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2F6FED] absolute top-2 right-2"></span>
+            </button>
+
+            <div
+              id="notifications-popover"
+              class="hidden absolute right-0 mt-2 w-72 bg-white rounded-xl border border-[#E5E9F0] shadow-float p-3.5 z-40"
+            >
+              <div class="flex items-center justify-between pb-2 border-b border-[#F1F5F9]">
+                <span class="text-[12px] font-semibold text-[#0F172A]">Уведомления</span>
+                <span class="text-[11px] font-medium text-[#2F6FED]">Сегодня</span>
+              </div>
+              <div class="pt-2.5 space-y-2 text-[12px] text-[#64748B]">
+                <div>Сценарий <strong class="text-[#0F172A]">«Бот приёма заявок СТО»</strong> сохранён и готов к запуску.</div>
+                <div>Доступны 4 готовых шаблона в разделе <strong class="text-[#0F172A]">«Шаблоны ботов»</strong>.</div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="top-avatar-btn"
+            class="w-7.5 h-7.5 rounded-full bg-slate-200/80 hover:bg-slate-300/80 text-[#0F172A] font-semibold text-[11px] flex items-center justify-center transition-colors"
+            title="Андрей Селюнин"
+          >
+            АС
+          </button>
+        </div>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: МОИ ПРОЕКТЫ                                        -->
+      <!-- ========================================================= -->
+      <section id="view-projects" class="page-view flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-7 py-6 sm:py-7">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+          РАБОЧЕЕ ПРОСТРАНСТВО / ГЛАВНАЯ
+        </div>
+
+        <div class="mt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
+              Мои проекты
+            </h1>
+            <p class="text-[13px] text-[#64748B] mt-1">
+              Создавайте, редактируйте и сопровождайте сценарии Telegram- и VK-ботов.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              id="btn-from-template"
+              type="button"
+              class="inline-flex items-center gap-2 h-9.5 px-4 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] shadow-card text-[13px] font-medium text-[#0F172A] transition-colors"
+            >
+              <svg class="w-4 h-4 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+              <span>Из шаблона</span>
+            </button>
+
+            <button
+              id="btn-new-project"
+              type="button"
+              class="inline-flex items-center gap-2 h-9.5 px-4 rounded-xl bg-[#2F6FED] hover:bg-[#235BD4] text-white shadow-card text-[13px] font-medium transition-colors"
+            >
+              <span class="text-base leading-none font-normal">+</span>
+              <span>Новый проект</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-[#EEF4FF] text-[#2F6FED] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[12px] text-[#64748B]">Всего проектов</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-semibold">
+                  +1 за месяц
+                </span>
+              </div>
+              <div id="kpi-total-projects" class="text-[24px] font-bold text-[#0F172A] tabular-nums leading-tight mt-0.5">
+                04
+              </div>
+              <div class="text-[11px] text-[#94A3B8] mt-0.5">В личном пространстве</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[12px] text-[#64748B]">Подключённые платформы</div>
+              <div class="text-[24px] font-bold text-[#0F172A] tabular-nums leading-tight mt-0.5">
+                02
+              </div>
+              <div class="text-[11px] text-[#94A3B8] mt-0.5">Telegram и ВКонтакте</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17l4-4 3 3 5-6M17 10h2v2" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[12px] text-[#64748B]">Ноды в сценариях</div>
+              <div id="kpi-total-nodes" class="text-[24px] font-bold text-[#0F172A] tabular-nums leading-tight mt-0.5">
+                61
+              </div>
+              <div id="kpi-nodes-sub" class="text-[11px] text-[#94A3B8] mt-0.5">В четырёх проектах</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recently Opened Header & Filters -->
+        <div class="mt-7 flex items-center justify-between gap-3">
+          <h2 class="text-[15px] font-bold text-[#0F172A]">Недавно открытые</h2>
+          <button
+            type="button"
+            id="btn-reset-filters"
+            class="text-[12px] font-medium text-[#2F6FED] hover:text-[#235BD4] transition-colors"
+          >
+            Все проекты →
+          </button>
+        </div>
+
+        <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <div class="relative w-full sm:w-64">
+              <svg class="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z" />
+              </svg>
+              <input
+                id="project-search-input"
+                type="text"
+                placeholder="Поиск по названию проекта..."
+                class="w-full h-9 pl-8.5 pr-3 rounded-lg bg-white border border-[#E5E9F0] text-[12.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2F6FED]"
+              />
+            </div>
+
+            <div class="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-white border border-[#E5E9F0] text-[12px]">
+              <span class="text-[#64748B]">Платформа:</span>
+              <select id="filter-platform" class="font-medium text-[#0F172A] bg-transparent focus:outline-none cursor-pointer">
+                <option value="all">Все</option>
+                <option value="Telegram">Telegram</option>
+                <option value="ВКонтакте">ВКонтакте</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-1.5 h-9 px-3 rounded-lg bg-white border border-[#E5E9F0] text-[12px]">
+              <span class="text-[#64748B]">Статус:</span>
+              <select id="filter-status" class="font-medium text-[#0F172A] bg-transparent focus:outline-none cursor-pointer">
+                <option value="all">Любой</option>
+                <option value="Активен">Активен</option>
+                <option value="Черновик">Черновик</option>
+                <option value="Остановлен">Остановлен</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="projects-count-label" class="text-[12px] text-[#94A3B8] tabular-nums shrink-0">
+            4 проекта
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: ШАБЛОНЫ БОТОВ                                       -->
+      <!-- ========================================================= -->
+      <section id="view-templates" class="page-view hidden flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-7 py-6 sm:py-7">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+          БИБЛИОТЕКА / БЫСТРЫЙ СТАРТ
+        </div>
+
+        <div class="mt-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
+              Шаблоны ботов
+            </h1>
+            <p class="text-[13px] text-[#64748B] mt-1">
+              Начните с готового сценария и настройте его под свою задачу.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            data-jump-nav="projects"
+            class="inline-flex items-center gap-2 h-9.5 px-4 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] shadow-card text-[13px] font-medium text-[#0F172A] transition-colors self-start sm:self-auto"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Мои проекты</span>
+          </button>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-[225px_1fr] gap-6 items-start">
+          <!-- Left Filter Sidebar -->
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-3.5 space-y-5">
+            <div>
+              <div class="px-2 text-[11.5px] font-semibold text-[#0F172A] mb-2">Категории</div>
+              <div id="template-categories-list" class="space-y-1 text-[12.5px]"></div>
+            </div>
+
+            <div class="pt-3 border-t border-[#F1F5F9]">
+              <div class="px-2 text-[11.5px] font-semibold text-[#0F172A] mb-2">Платформа</div>
+              <div id="template-platforms-list" class="space-y-1 text-[12.5px]"></div>
+            </div>
+          </div>
+
+          <!-- Right Templates Area -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <h2 class="text-[15px] font-bold text-[#0F172A]">Подходящие шаблоны</h2>
+              <span id="templates-meta-label" class="text-[12px] text-[#94A3B8]">
+                4 сценария · демонстрационные данные
+              </span>
+            </div>
+
+            <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: РЕДАКТОР СЦЕНАРИЕВ                                -->
+      <!-- ========================================================= -->
+      <section id="view-editor" class="page-view hidden flex-1 flex flex-col min-h-0 bg-[#F7F9FC]">
+        <!-- Editor Top Sub-Header -->
+        <div class="bg-white border-b border-[#E5E9F0] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 id="editor-project-title" class="text-[17px] font-bold text-[#0F172A] leading-tight">
+              Бот приёма заявок СТО
+            </h1>
+            <div class="text-[11px] text-[#94A3B8] mt-0.5">
+              Мои проекты / Рабочий процесс
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="editor-save-status" class="inline-flex items-center gap-1.5 text-[11.5px] text-emerald-600 font-medium mr-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>Все изменения сохранены</span>
+            </span>
+
+            <button
+              id="editor-save-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] text-[12px] font-medium text-[#0F172A] transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+              </svg>
+              <span>Сохранить</span>
+            </button>
+
+            <button
+              id="editor-validate-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] text-[12px] font-medium text-[#0F172A] transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Проверить</span>
+            </button>
+
+            <button
+              id="editor-run-test-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 h-8.5 px-3.5 rounded-lg bg-[#2F6FED] hover:bg-[#235BD4] text-white text-[12px] font-medium shadow-card transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Запустить тест</span>
+            </button>
+
+            <button
+              id="editor-export-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 h-8.5 px-3 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] text-[12px] font-medium text-[#0F172A] transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Экспорт</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Sub-Tabs Row (Редактор / Выполнения) -->
+        <div class="bg-white border-b border-[#E5E9F0] px-4 sm:px-6 flex items-center justify-between gap-3 text-[12px]">
+          <div class="flex items-center gap-4">
+            <button
+              id="mode-tab-editor"
+              type="button"
+              class="py-2 flex items-center gap-1.5 font-semibold text-[#2F6FED] border-b-2 border-[#2F6FED]"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2F6FED]"></span>
+              <span>Редактор</span>
+            </button>
+            <button
+              id="mode-tab-executions"
+              type="button"
+              class="py-2 flex items-center gap-1.5 font-medium text-[#64748B] hover:text-[#0F172A] border-b-2 border-transparent"
+            >
+              <span>Выполнения</span>
+            </button>
+          </div>
+          <div class="text-[11px] text-[#94A3B8] hidden sm:block">
+            Python · Telegram + VK
+          </div>
+        </div>
+
+        <!-- Compact tabs for the mobile editor -->
+        <div class="mobile-editor-tabs" role="tablist" aria-label="Панели редактора">
+          <button type="button" data-mobile-editor-tab="palette" role="tab" aria-selected="false">Ноды</button>
+          <button type="button" data-mobile-editor-tab="canvas" role="tab" aria-selected="true">Холст</button>
+          <button type="button" data-mobile-editor-tab="inspector" role="tab" aria-selected="false">Свойства</button>
+        </div>
+        <!-- Main Editor Workspace: Left Palette + Center Canvas + Right Inspector -->
+        <div id="editor-workspace" data-mobile-tab="canvas" class="flex-1 grid grid-cols-1 xl:grid-cols-[218px_1fr_290px] min-h-[540px] border-b border-[#E5E9F0]">
+          <!-- Left Nodes Palette -->
+          <div id="node-palette-panel" class="bg-white border-b xl:border-b-0 xl:border-r border-[#E5E9F0] p-3 overflow-y-auto max-h-[340px] xl:max-h-none">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12.5px] font-bold text-[#0F172A]">Ноды</span>
+              <span class="text-[10px] font-medium text-[#94A3B8]">⌘ K</span>
+            </div>
+
+            <div class="relative mb-3">
+              <svg class="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z" />
+              </svg>
+              <input
+                id="node-palette-search"
+                type="text"
+                placeholder="Поиск узлов..."
+                class="w-full h-8 pl-8 pr-2.5 rounded-lg bg-[#F8FAFC] border border-[#E5E9F0] text-[11.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2F6FED]"
+              />
+            </div>
+
+            <div id="node-palette-categories" class="space-y-3.5"></div>
+          </div>
+
+          <!-- Center Interactive Flow Canvas -->
+          <div id="canvas-wrapper" class="relative canvas-dots overflow-hidden min-h-[460px]">
+            <!-- Top Floating Canvas Toolbar -->
+            <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/95 border border-[#E5E9F0] shadow-card text-[11.5px] font-medium text-[#334155]">
+                <span>Холст сценария ·</span>
+                <span id="canvas-zoom-label" class="font-semibold text-[#0F172A] tabular-nums">100%</span>
+              </div>
+
+              <div class="pointer-events-auto flex items-center gap-1.5">
+                <button
+                  id="canvas-add-node-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] shadow-card text-[11.5px] font-medium text-[#0F172A]"
+                >
+                  <span>+</span>
+                  <span>Выбрать</span>
+                </button>
+                <button
+                  id="canvas-align-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] shadow-card text-[11.5px] font-medium text-[#0F172A]"
+                >
+                  <span>⇅</span>
+                  <span>Выровнять</span>
+                </button>
+                <button
+                  id="canvas-reset-view-btn"
+                  type="button"
+                  class="h-8 px-2.5 rounded-lg bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] shadow-card text-[11.5px] font-medium text-[#64748B]"
+                  title="Сбросить вид"
+                >
+                  •••
+                </button>
+              </div>
+            </div>
+
+            <!-- Scalable Inner Stage -->
+            <div id="canvas-stage" class="relative w-full h-full min-w-[780px] min-h-[460px] origin-top-left transition-transform duration-100">
+              <svg id="connections-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+              <div id="nodes-container" class="relative w-full h-full z-20"></div>
+            </div>
+
+            <!-- Bottom Left Zoom Controls -->
+            <div class="absolute bottom-3 left-3 z-20 inline-flex items-center bg-white border border-[#E5E9F0] rounded-lg shadow-card overflow-hidden text-[12px] text-[#334155]">
+              <button id="zoom-in-btn" type="button" class="w-7.5 h-7.5 flex items-center justify-center hover:bg-slate-50 border-r border-[#E5E9F0]" title="Приблизить">+</button>
+              <button id="zoom-out-btn" type="button" class="w-7.5 h-7.5 flex items-center justify-center hover:bg-slate-50 border-r border-[#E5E9F0]" title="Отдалить">−</button>
+              <button id="zoom-fit-btn" type="button" class="w-7.5 h-7.5 flex items-center justify-center hover:bg-slate-50" title="100%">⤢</button>
+            </div>
+
+            <!-- Bottom Left Status Pill -->
+            <div class="hidden sm:flex items-center gap-2.5 absolute bottom-3 left-32 z-20 px-3 py-1 rounded-full bg-white/95 border border-[#E5E9F0] shadow-card text-[11px] text-[#64748B]">
+              <span class="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Схема сохранена
+              </span>
+              <span>·</span>
+              <span id="canvas-stats-text" class="tabular-nums">4 нода · 3 связи</span>
+            </div>
+
+            <!-- Bottom Right Minimap -->
+            <div id="minimap-box" class="hidden sm:block absolute bottom-3 right-3 z-20 w-28 h-16 rounded-lg bg-white/95 border border-[#E5E9F0] shadow-card p-1.5">
+              <div id="minimap-inner" class="relative w-full h-full bg-[#F8FAFC] rounded border border-slate-100 overflow-hidden"></div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Panel -->
+          <div id="inspector-panel" class="bg-white border-t xl:border-t-0 xl:border-l border-[#E5E9F0] p-4 flex flex-col justify-between overflow-y-auto">
+            <div>
+              <!-- Selected Node Header -->
+              <div class="flex items-start justify-between gap-2 pb-3 border-b border-[#F1F5F9]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span id="inspector-badge" class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 font-bold text-[11px] flex items-center justify-center shrink-0">
+                    VK
+                  </span>
+                  <div class="min-w-0">
+                    <div id="inspector-title" class="text-[13px] font-bold text-[#0F172A] truncate">
+                      Уведомление администратору
+                    </div>
+                    <div id="inspector-subtitle" class="text-[11px] text-[#94A3B8] truncate">
+                      VK · Отправить сообщение
+                    </div>
+                  </div>
+                </div>
+                <button type="button" id="inspector-more-btn" class="text-[#94A3B8] hover:text-[#0F172A] px-1">•••</button>
+              </div>
+
+              <!-- Inspector Tabs: Параметры / Настройки -->
+              <div class="flex items-center gap-4 border-b border-[#F1F5F9] text-[12px] mt-1">
+                <button
+                  id="insp-tab-params"
+                  type="button"
+                  class="py-2 font-semibold text-[#2F6FED] border-b-2 border-[#2F6FED]"
+                >
+                  Параметры
+                </button>
+                <button
+                  id="insp-tab-settings"
+                  type="button"
+                  class="py-2 font-medium text-[#64748B] hover:text-[#0F172A] border-b-2 border-transparent"
+                >
+                  Настройки
+                </button>
+              </div>
+
+              <!-- Parameters Tab Content -->
+              <div id="insp-params-content" class="pt-3.5 space-y-3.5">
+                <div class="text-[11px] font-semibold text-[#0F172A]">Основные параметры</div>
+
+                <div>
+                  <label for="insp-node-name" class="block text-[11px] font-medium text-[#64748B] mb-1">
+                    Название блока
+                  </label>
+                  <input
+                    id="insp-node-name"
+                    type="text"
+                    class="w-full h-8.5 px-2.5 rounded-lg border border-[#E5E9F0] text-[12px] text-[#0F172A] focus:outline-none focus:border-[#2F6FED]"
+                  />
+                </div>
+
+                <div>
+                  <label for="insp-node-message" class="block text-[11px] font-medium text-[#64748B] mb-1">
+                    Текст сообщения
+                  </label>
+                  <textarea
+                    id="insp-node-message"
+                    rows="3"
+                    class="w-full p-2.5 rounded-lg border border-[#E5E9F0] text-[11.5px] text-[#0F172A] leading-relaxed focus:outline-none focus:border-[#2F6FED] resize-none"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for="insp-user-id" class="block text-[11px] font-medium text-[#64748B] mb-1">
+                    ID пользователя
+                  </label>
+                  <div class="relative">
+                    <input
+                      id="insp-user-id"
+                      type="text"
+                      value="{{ $json.user_id }}"
+                      class="w-full h-8.5 pl-2.5 pr-7 rounded-lg bg-[#F8FAFC] border border-[#E5E9F0] font-mono text-[11px] text-[#334155] focus:outline-none focus:border-[#2F6FED]"
+                    />
+                    <span class="text-[10.5px] font-mono text-[#94A3B8] absolute right-2.5 top-1/2 -translate-y-1/2">fx</span>
+                  </div>
+                  <p class="text-[10px] text-[#94A3B8] mt-1">
+                    Значение может поступать из переменной сценария.
+                  </p>
+                </div>
+
+                <div>
+                  <label for="insp-keyboard" class="block text-[11px] font-medium text-[#64748B] mb-1">
+                    Клавиатура
+                  </label>
+                  <select
+                    id="insp-keyboard"
+                    class="w-full h-8.5 px-2.5 rounded-lg border border-[#E5E9F0] bg-white text-[12px] text-[#0F172A] focus:outline-none focus:border-[#2F6FED]"
+                  >
+                    <option value="none">Без клавиатуры</option>
+                    <option value="quick_reply">Быстрые ответы СТО</option>
+                    <option value="confirm">Подтвердить / Отменить</option>
+                  </select>
+                </div>
+
+                <!-- Additional Parameters Toggles -->
+                <div class="pt-2.5 border-t border-[#F1F5F9] space-y-2.5">
+                  <div class="text-[11px] font-semibold text-[#0F172A]">Дополнительные параметры</div>
+
+                  <label class="flex items-center justify-between cursor-pointer text-[11.5px] text-[#475569]">
+                    <span>Сохранить результат</span>
+                    <input id="toggle-save-result" type="checkbox" checked class="sr-only peer" />
+                    <span class="w-8 h-4.5 bg-slate-200 peer-checked:bg-[#2F6FED] rounded-full relative transition-colors after:content-[''] after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:absolute after:top-0.5 after:left-0.5 peer-checked:after:translate-x-3.5 after:transition-transform"></span>
+                  </label>
+
+                  <label class="flex items-center justify-between cursor-pointer text-[11.5px] text-[#475569]">
+                    <span>Продолжать при ошибке</span>
+                    <input id="toggle-continue-error" type="checkbox" class="sr-only peer" />
+                    <span class="w-8 h-4.5 bg-slate-200 peer-checked:bg-[#2F6FED] rounded-full relative transition-colors after:content-[''] after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:absolute after:top-0.5 after:left-0.5 peer-checked:after:translate-x-3.5 after:transition-transform"></span>
+                  </label>
+
+                  <label class="flex items-center justify-between cursor-pointer text-[11.5px] text-[#475569]">
+                    <span>Повторить при сбое</span>
+                    <input id="toggle-retry-fail" type="checkbox" checked class="sr-only peer" />
+                    <span class="w-8 h-4.5 bg-slate-200 peer-checked:bg-[#2F6FED] rounded-full relative transition-colors after:content-[''] after:w-3.5 after:h-3.5 after:bg-white after:rounded-full after:absolute after:top-0.5 after:left-0.5 peer-checked:after:translate-x-3.5 after:transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Settings Tab Content -->
+              <div id="insp-settings-content" class="hidden pt-3.5 space-y-3 text-[12px]">
+                <div>
+                  <label class="block text-[11px] font-medium text-[#64748B] mb-1">Таймаут выполнения (сек)</label>
+                  <input type="number" value="15" min="1" max="120" class="w-full h-8.5 px-2.5 rounded-lg border border-[#E5E9F0] text-[#0F172A]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-[#64748B] mb-1">Тег метрики</label>
+                  <input type="text" value="sto_admin_notify" class="w-full h-8.5 px-2.5 rounded-lg border border-[#E5E9F0] font-mono text-[11.5px] text-[#0F172A]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Inspector Bottom Buttons -->
+            <div class="pt-4 mt-4 border-t border-[#F1F5F9] grid grid-cols-2 gap-2">
+              <button
+                id="insp-apply-btn"
+                type="button"
+                class="h-8.5 rounded-lg bg-[#EEF4FF] hover:bg-[#DCE8FF] text-[#2F6FED] font-semibold text-[12px] transition-colors"
+              >
+                Применить
+              </button>
+              <button
+                id="insp-delete-btn"
+                type="button"
+                class="h-8.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 font-semibold text-[12px] transition-colors"
+              >
+                Удалить
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Diagnostic Panel (Журнал выполнения / Эмулятор чата / Переменные сессии) -->
+        <div class="bg-white flex-shrink-0">
+          <div class="px-4 sm:px-6 border-b border-[#E5E9F0] flex flex-wrap items-center justify-between gap-2 text-[12px]">
+            <div class="flex items-center gap-5">
+              <button
+                type="button"
+                data-bottom-tab="logs"
+                class="bottom-tab py-2.5 font-medium text-[#64748B] hover:text-[#0F172A] border-b-2 border-transparent"
+              >
+                Журнал выполнения
+              </button>
+              <button
+                type="button"
+                data-bottom-tab="emulator"
+                class="bottom-tab py-2.5 font-semibold text-[#2F6FED] border-b-2 border-[#2F6FED]"
+              >
+                Эмулятор чата
+              </button>
+              <button
+                type="button"
+                data-bottom-tab="variables"
+                class="bottom-tab py-2.5 font-medium text-[#64748B] hover:text-[#0F172A] border-b-2 border-transparent"
+              >
+                Переменные сессии
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 text-[11px] text-[#64748B]">
+              <span class="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Последняя проверка · Сегодня, 13:38
+              </span>
+            </div>
+          </div>
+
+          <!-- Bottom Tab 1: Журнал выполнения -->
+          <div id="bottom-panel-logs" class="hidden px-4 sm:px-6 py-3 space-y-1.5 text-[11.5px] font-mono max-h-44 overflow-y-auto"></div>
+
+          <!-- Bottom Tab 2: Эмулятор чата -->
+          <div id="bottom-panel-emulator" class="px-4 sm:px-6 py-3.5">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-4 items-start">
+              <!-- Left Chat Column -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="text-[11.5px] font-semibold text-[#334155]">Тестовый диалог · Telegram</div>
+                  <button
+                    id="reset-chat-btn"
+                    type="button"
+                    class="text-[11px] font-medium text-[#2F6FED] hover:underline"
+                  >
+                    Сбросить диалог
+                  </button>
+                </div>
+
+                <div id="chat-messages-box" class="rounded-xl bg-[#F8FAFC] border border-[#E5E9F0] p-3 space-y-2.5 max-h-40 overflow-y-auto"></div>
+
+                <form id="chat-send-form" class="mt-2 flex items-center gap-2">
+                  <input
+                    id="chat-message-input"
+                    type="text"
+                    placeholder="Введите сообщение от имени клиента (например: Toyota Camry, +7 999 123-45-67)..."
+                    class="flex-1 h-8.5 px-3 rounded-lg bg-white border border-[#E5E9F0] text-[12px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2F6FED]"
+                  />
+                  <button
+                    type="submit"
+                    class="h-8.5 px-3.5 rounded-lg bg-[#2F6FED] hover:bg-[#235BD4] text-white text-[12px] font-medium transition-colors shrink-0"
+                  >
+                    Отправить
+                  </button>
+                </form>
+              </div>
+
+              <!-- Right Session State Column -->
+              <div class="rounded-xl bg-[#F8FAFC] border border-[#E5E9F0] p-3 text-[11.5px]">
+                <div class="font-semibold text-[#334155] mb-2">Состояние тестовой сессии</div>
+                <dl id="session-state-list" class="space-y-1.5 font-mono text-[11px]"></dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Tab 3: Переменные сессии -->
+          <div id="bottom-panel-variables" class="hidden px-4 sm:px-6 py-3.5">
+            <div class="rounded-xl border border-[#E5E9F0] overflow-hidden">
+              <table class="w-full text-left text-[12px]">
+                <thead class="bg-[#F8FAFC] border-b border-[#E5E9F0] text-[11px] font-semibold text-[#64748B]">
+                  <tr>
+                    <th class="py-2 px-3">Ключ</th>
+                    <th class="py-2 px-3">Значение</th>
+                    <th class="py-2 px-3">Источник</th>
+                  </tr>
+                </thead>
+                <tbody id="session-vars-tbody" class="divide-y divide-[#F1F5F9] font-mono text-[11.5px]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: ЭКСПОРТ СЦЕНАРИЯ                                  -->
+      <!-- ========================================================= -->
+      <section id="view-export" class="page-view hidden flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-7 py-6 sm:py-7">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+          ПРОЕКТЫ / БОТ ПРИЁМА ЗАЯВОК СТО / ЭКСПОРТ
+        </div>
+
+        <div class="mt-1.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-[24px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
+              Экспорт сценария
+            </h1>
+            <p class="text-[13px] text-[#64748B] mt-1">
+              Настройки сборки, токены доступа и предварительный просмотр программного проекта.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              data-jump-nav="editor"
+              class="inline-flex items-center gap-2 h-9.5 px-4 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E5E9F0] shadow-card text-[13px] font-medium text-[#0F172A] transition-colors"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Вернуться к холсту</span>
+            </button>
+
+            <button
+              id="btn-download-zip"
+              type="button"
+              class="inline-flex items-center gap-2 h-9.5 px-4 rounded-xl bg-[#2F6FED] hover:bg-[#235BD4] text-white shadow-card text-[13px] font-medium transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Скачать проект .ZIP</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-5 items-stretch">
+          <!-- Left Configuration Card -->
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5 sm:p-6 flex flex-col justify-between">
+            <div class="space-y-5">
+              <div>
+                <h2 class="text-[15px] font-bold text-[#0F172A]">Токены доступа и параметры сборки</h2>
+                <p class="text-[12px] text-[#64748B] mt-1">
+                  Параметры окружения для подготовки проекта к последующему развёртыванию.
+                </p>
+              </div>
+
+              <div>
+                <label for="framework-select" class="block text-[12px] font-medium text-[#334155] mb-1.5">
+                  Фреймворк генерации
+                </label>
+                <select
+                  id="framework-select"
+                  class="w-full h-10 px-3.5 rounded-xl border border-[#E5E9F0] bg-white text-[13px] text-[#0F172A] focus:outline-none focus:border-[#2F6FED]"
+                >
+                  <option value="aiogram_vk">Python 3.11 + aiogram 3.x + vkbottle</option>
+                  <option value="aiogram_only">Python 3.11 + aiogram 3.x</option>
+                  <option value="ptb_vk">Python 3.12 + python-telegram-bot + vkbottle</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tg-token-input" class="block text-[12px] font-medium text-[#334155] mb-1.5">
+                  Telegram Bot API Token
+                </label>
+                <div class="relative">
+                  <input
+                    id="tg-token-input"
+                    type="password"
+                    value="7491820411:AAH_demo_atlas_sto_token"
+                    class="w-full h-10 pl-3.5 pr-10 rounded-xl border border-[#E5E9F0] bg-white text-[13px] text-[#0F172A] tracking-wider focus:outline-none focus:border-[#2F6FED]"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-token="tg-token-input"
+                    class="toggle-token-btn absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#94A3B8] hover:text-[#0F172A]"
+                    aria-label="Показать или скрыть Telegram токен"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-[11px] text-[#94A3B8] mt-1.5">Токен скрыт в демонстрационном интерфейсе.</p>
+              </div>
+
+              <div>
+                <label for="vk-token-input" class="block text-[12px] font-medium text-[#334155] mb-1.5">
+                  VK Community Access Token
+                </label>
+                <div class="relative">
+                  <input
+                    id="vk-token-input"
+                    type="password"
+                    value="vk1.a.demo_atlas_community_token"
+                    class="w-full h-10 pl-3.5 pr-10 rounded-xl border border-[#E5E9F0] bg-white text-[13px] text-[#0F172A] tracking-wider focus:outline-none focus:border-[#2F6FED]"
+                  />
+                  <button
+                    type="button"
+                    data-toggle-token="vk-token-input"
+                    class="toggle-token-btn absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#94A3B8] hover:text-[#0F172A]"
+                    aria-label="Показать или скрыть VK токен"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-[11px] text-[#94A3B8] mt-1.5">Секреты не должны попадать в исходный код.</p>
+              </div>
+
+              <div class="pt-2 border-t border-[#F1F5F9]">
+                <div class="text-[12px] font-semibold text-[#334155] mb-3">Файлы проекта</div>
+                <div class="space-y-2.5 text-[12.5px] text-[#475569]">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-docker" type="checkbox" checked class="w-4 h-4 rounded accent-[#2F6FED]" />
+                    <span>Dockerfile и docker-compose.yml</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-reqs" type="checkbox" checked class="w-4 h-4 rounded accent-[#2F6FED]" />
+                    <span>requirements.txt со списком зависимостей</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-env" type="checkbox" checked class="w-4 h-4 rounded accent-[#2F6FED]" />
+                    <span>.env.example (шаблон переменных окружения)</span>
+                  </label>
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="chk-readme" type="checkbox" class="w-4 h-4 rounded accent-[#2F6FED]" />
+                    <span>README с инструкцией запуска</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-xl bg-[#F4F7FC] border border-[#DCE6F7] px-3.5 py-3 flex items-start gap-2.5 text-[11.5px] text-[#5B677D]">
+              <svg class="w-4 h-4 text-[#2F6FED] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+              <p>
+                Реальные токены хранятся отдельно от Python-файлов. Для архива используется шаблон <strong class="text-[#334155]">.env.example</strong>; секреты добавляются при настройке окружения.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Dark Code Preview Card -->
+          <div class="bg-[#161E2E] rounded-xl border border-[#232D42] shadow-card overflow-hidden flex flex-col justify-between min-h-[460px]">
+            <div class="flex-1 flex flex-col min-h-0">
+              <div class="px-5 pt-4 pb-3 flex items-center justify-between gap-3">
+                <h2 class="text-[13px] font-semibold text-[#F3F4F6]">Предпросмотр сгенерированного кода</h2>
+                <button
+                  id="btn-copy-code"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-[#232D42] hover:bg-[#2C3852] border border-[#334155] text-[12px] font-medium text-[#E2E8F0] transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span id="copy-btn-label">Копировать код</span>
+                </button>
+              </div>
+
+              <div id="code-tabs-bar" class="px-5 border-b border-[#263147] flex items-center gap-5 overflow-x-auto text-[12px]"></div>
+
+              <div class="flex-1 p-5 overflow-auto dark-scroll">
+                <pre id="code-preview-pre" class="font-mono text-[12.5px] leading-[1.68] text-[#E2E8F0] whitespace-pre"></pre>
+              </div>
+            </div>
+
+            <div class="px-5 h-9 bg-[#121826] border-t border-[#232D42] flex items-center justify-between gap-3 text-[11px] text-[#94A3B8] shrink-0">
+              <div id="code-runtime-status" class="truncate">Python 3.11 · aiogram 3.x · UTF-8</div>
+              <div class="inline-flex items-center gap-2 shrink-0">
+                <span>Предварительный просмотр</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-3.5 text-[11.5px] text-[#94A3B8]">
+          Показанный код иллюстрирует предполагаемую структуру экспорта. Выбранные файлы включаются в формируемый .ZIP архив.
+        </p>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: ВЫПОЛНЕНИЯ & ДОКУМЕНТАЦИЯ                         -->
+      <!-- ========================================================= -->
+      <section id="view-runs" class="page-view hidden flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-7 py-6 sm:py-7">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+          ИНСТРУМЕНТЫ / МОНИТОРИНГ
+        </div>
+        <h1 class="mt-1.5 text-[24px] font-bold text-[#0F172A]">Выполнения сценариев</h1>
+        <p class="text-[13px] text-[#64748B] mt-1">История запусков и тестовых сессий по проектам рабочей области.</p>
+
+        <div class="mt-5 bg-white rounded-xl border border-[#E5E9F0] shadow-card overflow-hidden">
+          <table class="w-full text-left text-[12.5px]">
+            <thead class="bg-[#F8FAFC] border-b border-[#E5E9F0] text-[11px] font-semibold text-[#64748B]">
+              <tr>
+                <th class="py-3 px-4">ID запуска</th>
+                <th class="py-3 px-4">Сценарий</th>
+                <th class="py-3 px-4">Платформа</th>
+                <th class="py-3 px-4">Статус</th>
+                <th class="py-3 px-4">Время</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F1F5F9]">
+              <tr>
+                <td class="py-3 px-4 font-mono text-[11.5px]">run_98421</td>
+                <td class="py-3 px-4 font-medium text-[#0F172A]">Бот приёма заявок СТО</td>
+                <td class="py-3 px-4 text-[#64748B]">Telegram + VK</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Успешно</span></td>
+                <td class="py-3 px-4 text-[#64748B]">Сегодня, 13:38</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono text-[11.5px]">run_98418</td>
+                <td class="py-3 px-4 font-medium text-[#0F172A]">Уведомления о статусе заказа</td>
+                <td class="py-3 px-4 text-[#64748B]">Telegram</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">Успешно</span></td>
+                <td class="py-3 px-4 text-[#64748B]">14.11.2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-docs" class="page-view hidden flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-7 py-6 sm:py-7">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+          ИНСТРУМЕНТЫ / БАЗА ЗНАНИЙ
+        </div>
+        <h1 class="mt-1.5 text-[24px] font-bold text-[#0F172A]">Документация atlas.</h1>
+        <p class="text-[13px] text-[#64748B] mt-1">Краткое руководство по работе с узлами, переменными сессии и экспортом кода.</p>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5">
+            <h2 class="text-[14px] font-bold text-[#0F172A]">1. Проектирование графа</h2>
+            <p class="text-[12.5px] text-[#64748B] mt-1.5 leading-relaxed">
+              Перетаскивайте узлы на холсте, настраивайте условия ветвления и отправляйте уведомления в Telegram и ВКонтакте.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5">
+            <h2 class="text-[14px] font-bold text-[#0F172A]">2. Эмулятор чата и сессии</h2>
+            <p class="text-[12.5px] text-[#64748B] mt-1.5 leading-relaxed">
+              Проверяйте диалоги клиента в нижней панели и отслеживайте переменные <code class="font-mono text-[#2F6FED]">{{ $json.user_id }}</code> в реальном времени.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E5E9F0] shadow-card p-5">
+            <h2 class="text-[14px] font-bold text-[#0F172A]">3. Выгрузка в Python / Docker</h2>
+            <p class="text-[12.5px] text-[#64748B] mt-1.5 leading-relaxed">
+              Экспортируйте готовый проект на <code class="font-mono text-[#2F6FED]">aiogram 3.x</code> и <code class="font-mono text-[#2F6FED]">vkbottle</code> в .ZIP-архив с шаблоном <code class="font-mono text-[#2F6FED]">.env.example</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS (New Project, Template Preview, Quick Search, Guide)  -->
+  <!-- ========================================================= -->
+  <div id="new-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E9F0] shadow-float w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#F1F5F9] flex items-center justify-between">
+        <h3 class="text-[15px] font-bold text-[#0F172A]">Новый проект сценария</h3>
+        <button type="button" id="close-new-project" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+      </div>
+      <form id="new-project-form" class="p-5 space-y-3.5 text-[12.5px]">
+        <div>
+          <label class="block font-medium text-[#334155] mb-1">Название проекта</label>
+          <input id="np-title" type="text" required placeholder="Например: Запись на шиномонтаж" class="w-full h-9 px-3 rounded-lg border border-[#E5E9F0] focus:outline-none focus:border-[#2F6FED]" />
+        </div>
+        <div>
+          <label class="block font-medium text-[#334155] mb-1">Описание</label>
+          <input id="np-desc" type="text" placeholder="Краткое назначение сценария" class="w-full h-9 px-3 rounded-lg border border-[#E5E9F0] focus:outline-none focus:border-[#2F6FED]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-[#334155] mb-1">Платформа</label>
+            <select id="np-platform" class="w-full h-9 px-2.5 rounded-lg border border-[#E5E9F0] bg-white">
+              <option value="Telegram">Telegram</option>
+              <option value="ВКонтакте">ВКонтакте</option>
+              <option value="Telegram + ВКонтакте">Telegram + ВКонтакте</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-[#334155] mb-1">Статус</label>
+            <select id="np-status" class="w-full h-9 px-2.5 rounded-lg border border-[#E5E9F0] bg-white">
+              <option value="Черновик">Черновик</option>
+              <option value="Активен">Активен</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="cancel-new-project" class="h-9 px-3.5 rounded-lg border border-[#E5E9F0] text-[#475569] font-medium">Отмена</button>
+          <button type="submit" class="h-9 px-4 rounded-lg bg-[#2F6FED] hover:bg-[#235BD4] text-white font-medium">Создать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Template Preview Modal -->
+  <div id="template-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E9F0] shadow-float w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#F1F5F9] flex items-center justify-between">
+        <div>
+          <h3 id="tp-title" class="text-[15px] font-bold text-[#0F172A]"></h3>
+          <p id="tp-meta" class="text-[11.5px] text-[#64748B]"></p>
+        </div>
+        <button type="button" id="close-tp-modal" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="tp-desc" class="text-[13px] text-[#475569] leading-relaxed"></p>
+        <div id="tp-nodes-flow" class="flex flex-wrap items-center gap-2 p-4 rounded-xl bg-[#F8FAFC] border border-[#E5E9F0]"></div>
+      </div>
+      <div class="px-5 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex justify-end gap-2">
+        <button type="button" id="tp-cancel-btn" class="h-8.5 px-3.5 rounded-lg border border-[#E5E9F0] bg-white text-[12px] font-medium text-[#334155]">Закрыть</button>
+        <button type="button" id="tp-use-btn" class="h-8.5 px-4 rounded-lg bg-[#2F6FED] hover:bg-[#235BD4] text-white text-[12px] font-medium">Использовать шаблон</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (⌘ K) -->
+  <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 bg-slate-900/45 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E9F0] shadow-float w-full max-w-lg overflow-hidden">
+      <div class="px-4 py-3 border-b border-[#F1F5F9] flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-[#94A3B8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z" />
+        </svg>
+        <input id="cmd-search-input" type="text" placeholder="Поиск по проектам, шаблонам и разделам..." class="flex-1 text-[13px] text-[#0F172A] focus:outline-none" />
+        <kbd class="px-1.5 py-0.5 text-[10px] text-[#94A3B8] bg-slate-100 rounded">ESC</kbd>
+      </div>
+      <div id="cmd-results" class="p-2 max-h-72 overflow-y-auto space-y-1 text-[12.5px]"></div>
+    </div>
+  </div>
+
+  <!-- Guide Modal -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl border border-[#E5E9F0] shadow-float w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-[#F1F5F9] flex items-center justify-between">
+        <h3 class="text-[15px] font-bold text-[#0F172A]">Руководство по созданию первого сценария</h3>
+        <button type="button" id="close-guide-modal" class="p-1.5 rounded-lg text-[#64748B] hover:bg-slate-100">✕</button>
+      </div>
+      <div class="p-5 space-y-2.5 text-[12.5px] text-[#64748B] leading-relaxed">
+        <p><strong class="text-[#0F172A]">1. Выберите проект или шаблон:</strong> начните с раздела «Мои проекты» или «Шаблоны ботов».</p>
+        <p><strong class="text-[#0F172A]">2. Настройте логику на холсте:</strong> перемещайте узлы, меняйте параметры в правой панели и тестируйте диалог в «Эмуляторе чата».</p>
+        <p><strong class="text-[#0F172A]">3. Экспортируйте код:</strong> откройте «Экспорт кода» для предпросмотра файлов и скачивания архива <code class="font-mono text-[#2F6FED]">.ZIP</code>.</p>
+      </div>
+      <div class="px-5 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex justify-end">
+        <button type="button" id="close-guide-footer" class="h-8.5 px-4 rounded-lg bg-[#2F6FED] hover:bg-[#235BD4] text-white text-[12px] font-medium">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0F172A] text-white text-[12px] font-medium shadow-float" role="status">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-text"></span>
+  </div>
+
+  
+  <script src="./app.js" defer></script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

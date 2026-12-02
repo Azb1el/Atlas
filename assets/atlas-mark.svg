@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="star" x1="150" y1="105" x2="365" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8BE9FF"/>
+      <stop offset="0.48" stop-color="#55B8FF"/>
+      <stop offset="1" stop-color="#8878FF"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="80" y1="110" x2="430" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DDCFF"/>
+      <stop offset="1" stop-color="#8A7BFF"/>
+    </linearGradient>
+    <linearGradient id="core" x1="208" y1="177" x2="308" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B9F2FF"/>
+    </linearGradient>
+    <filter id="softGlow" x="102" y="96" width="308" height="320" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <!-- Orbital chart: a deliberate break gives the mark a sense of motion. -->
+  <path d="M405.5 188.5C426.8 238.4 418.8 297.7 380.8 341.2C334.9 393.8 256.8 410.7 192.4 381.4"
+        stroke="url(#orbit)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M126.8 333.2C92.3 300.8 78.9 254.8 91.9 210.1C109.5 149.7 165.2 105.7 228.7 100.8"
+        stroke="url(#orbit)" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+  <path d="M156 126.2C199.4 95.1 259.2 85.9 311.8 107.1"
+        stroke="url(#orbit)" stroke-width="7" stroke-linecap="round" opacity=".46"/>
+
+  <!-- Soft light behind the central celestial point. -->
+  <path d="M256 126L285.8 218.2L378 256L285.8 293.8L256 386L226.2 293.8L134 256L226.2 218.2L256 126Z"
+        fill="#65CFFF" opacity=".34" filter="url(#softGlow)"/>
+
+  <!-- Eight-point navigation star. -->
+  <path d="M256 116L282.1 219.9L386 246L282.1 272.1L256 376L229.9 272.1L126 246L229.9 219.9L256 116Z"
+        fill="url(#star)"/>
+  <path d="M256 165L271.2 230.8L337 246L271.2 261.2L256 327L240.8 261.2L175 246L240.8 230.8L256 165Z"
+        fill="url(#core)"/>
+  <path d="M256 116L256 376M126 246H386" stroke="#EAFBFF" stroke-width="3" stroke-linecap="round" opacity=".52"/>
+
+  <!-- Three charting nodes, echoing the connected nodes of the Atlas editor. -->
+  <circle cx="405" cy="188" r="17" fill="#101A35" stroke="#72D8FF" stroke-width="9"/>
+  <circle cx="126" cy="333" r="15" fill="#101A35" stroke="#8A83FF" stroke-width="8"/>
+  <circle cx="312" cy="107" r="11" fill="#101A35" stroke="#8BE9FF" stroke-width="7"/>
+
+  <!-- Small distant star. -->
+  <path d="M93 112L98 126L112 131L98 136L93 150L88 136L74 131L88 126L93 112Z" fill="#9BEAFF"/>
+</svg>
